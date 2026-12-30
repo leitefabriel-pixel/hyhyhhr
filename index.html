@@ -41,10 +41,44 @@
 </head>
 <body class="text-white min-h-[100dvh] flex flex-col justify-between p-4 selection:bg-blue-500 selection:text-white antialiased">
 
+  <!-- POP-UP (MODAL) DE AVISO AO ABRIR O SITE -->
+  <div id="avisoModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm transition-opacity duration-300">
+    <div class="relative w-full max-w-xs sm:max-w-sm bg-slate-900 border border-amber-400/50 rounded-3xl p-6 text-center shadow-2xl">
+      
+      <!-- Botão X para fechar -->
+      <button id="btnFecharX"
+              type="button"
+              aria-label="Fechar aviso"
+              class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center cursor-pointer active:scale-90 transition-all">
+        <i class="fa-solid fa-xmark text-lg pointer-events-none"></i>
+      </button>
+
+      <!-- Ícone -->
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-amber-500/20 border border-amber-400/30 text-amber-400 flex items-center justify-center text-3xl animate-pulse">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+
+      <!-- Texto do Aviso -->
+      <h2 class="text-lg sm:text-xl font-bold text-amber-300 mb-2">
+        Aviso Importante
+      </h2>
+      <p class="text-sm text-slate-200 leading-relaxed mb-6">
+        Estaremos de recesso do dia <strong class="text-white">30 de dezembro</strong> até <strong class="text-white">16 de janeiro</strong>. Retornamos em breve! 🔥
+      </p>
+
+      <!-- Botão Entendi -->
+      <button id="btnEntendi"
+              type="button"
+              class="w-full py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold rounded-xl shadow-lg cursor-pointer active:scale-95 transition-all duration-150">
+        Entendi
+      </button>
+    </div>
+  </div>
+
   <!-- Container Principal -->
   <main class="w-full max-w-sm mx-auto my-auto flex flex-col items-center text-center py-4">
     
-    <!-- Avatar / Foto de Perfil (Carregando 'logo.jpg') -->
+    <!-- Avatar / Foto de Perfil -->
     <div class="relative mb-4 flex items-center justify-center">
       <!-- Efeito de Brilho Neon -->
       <div class="absolute -inset-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 rounded-full blur-md opacity-80 animate-pulse"></div>
@@ -54,7 +88,7 @@
         <img src="./Design sem nome.png" 
              alt="Espetinho do Beto" 
              class="w-full h-full rounded-full object-cover object-center border-2 border-slate-950 shadow-inner"
-             onerror="this.src='./Design sem nome.png'"> <!-- Caso o formato baixado seja .png -->
+             onerror="this.src='./Design sem nome.png'">
       </div>
     </div>
 
@@ -167,6 +201,30 @@
   <footer class="text-center text-[11px] text-slate-400 py-2">
     <p>© Espetinho do Beto. Todos os direitos reservados.</p>
   </footer>
+
+  <!-- Script para fechar o aviso -->
+  <script>
+    const modal = document.getElementById('avisoModal');
+    const btnX = document.getElementById('btnFecharX');
+    const btnEntendi = document.getElementById('btnEntendi');
+
+    function fecharAviso() {
+      modal.style.opacity = '0';
+      setTimeout(() => {
+        modal.style.display = 'none';
+      }, 300);
+    }
+
+    btnX.addEventListener('click', fecharAviso);
+    btnEntendi.addEventListener('click', fecharAviso);
+
+    // Também fecha se clicar fora da caixinha
+    modal.addEventListener('click', function(e) {
+      if (e.target === modal) {
+        fecharAviso();
+      }
+    });
+  </script>
 
 </body>
 </html>
